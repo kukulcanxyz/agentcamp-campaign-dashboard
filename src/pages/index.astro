@@ -1,0 +1,446 @@
+---
+import '../styles/global.css';
+
+const pageTitle = 'AgentCamp 2.0 · Campaign Dashboard';
+const pageDescription = 'Dashboard estático para seguimiento diario de la campaña de lanzamiento de AgentCamp 2.0.';
+
+const documents = [
+  {
+    title: 'Program master',
+    path: 'projects/agentcamp/docs/agentcamp-2026-program-master.md',
+    note: 'Fechas, formato, promesa al participante, pricing y estructura oficial.'
+  },
+  {
+    title: 'GTM master',
+    path: 'projects/agentcamp/workstreams/main/docs/agentcamp-gtm-v7-master.md',
+    note: 'Lógica de adquisición, activación, proof y conversión.'
+  },
+  {
+    title: 'Canonical doc set',
+    path: 'projects/agentcamp/docs/CANONICAL-DOC-SET.md',
+    note: 'Define qué documento manda cuando hay conflicto.'
+  },
+  {
+    title: 'Campaign draft de Ema',
+    path: 'tmp/agentcamp_campaign_doc.txt',
+    note: 'Sprint orgánico de 11 días que sirve como base táctica.'
+  },
+  {
+    title: 'CMO execution plan',
+    path: 'thread context / recomendación operativa',
+    note: 'Owners, ritmo diario, riesgos y sistema de seguimiento.'
+  }
+];
+
+const kpiCards = [
+  { label: 'Aplicaciones', value: 'TODO', detail: 'Conectar en Convex' },
+  { label: 'Clicks al registro', value: 'TODO', detail: 'Track por canal' },
+  { label: 'DMs cualificados', value: 'TODO', detail: 'Captura manual por ahora' },
+  { label: 'Sprint', value: '11 días', detail: '1 pieza principal diaria' }
+];
+
+const dailyPlan = [
+  ['Día 1', 'Abrir campaña con claridad', 'Anuncio oficial con promesa, fechas, formato y CTA', 'X, IG Stories, LinkedIn, Telegram', 'Landing y link activos', 'Ema + Mel', 'Clicks, replies, DMs'],
+  ['Día 2', 'Probar que esto es real', 'Demo corta de Godínez.AI Studio mostrando un agente útil', 'X, IG Reel, YouTube opcional', 'Demo grabada y clara', 'Product/K7 + Ema', 'Views, retención, clicks'],
+  ['Día 3', 'Explicar el outcome', 'Post con outputs concretos de salida', 'X thread, IG carrusel', 'Copy alineado a program master', 'Ema', 'Saves, shares, clicks'],
+  ['Día 4', 'Marcar contraste', 'Esto no es otro curso de AI', 'X, LinkedIn, IG Stories', 'Mensaje sin hype ni drift', 'Ema', 'Comentarios cualificados, CTR'],
+  ['Día 5', 'Bajar fricción de perfil', 'Quién sí debería entrar y quién no', 'X, IG carrusel, Telegram', 'Segmentación clara', 'Ema + Mel', 'Fit, DMs, aplicaciones'],
+  ['Día 6', 'Desmitificar nivel técnico', 'FAQ corta sobre tiempo, código, idioma y plataforma', 'X, IG Stories, Telegram', 'FAQ validado contra docs canónicos', 'Ema / Ops', 'Objeciones repetidas, respuestas'],
+  ['Día 7', 'Mostrar trabajo real', 'Caso de uso o walkthrough verificable', 'X, IG carrusel o video', 'Ejemplo real disponible', 'Product/K7 + Ema', 'Watch time, clicks, DMs'],
+  ['Día 8', 'Empujar consideración', 'Pieza de objeciones: por qué ahora, por qué 5 semanas, por qué en español', 'Email si existe, LinkedIn, X', 'Canal y lista disponibles', 'Ema', 'Opens, clicks, respuestas'],
+  ['Día 9', 'Activar urgencia útil', 'Quedan pocos días + outputs concretos', 'X, IG Stories, Telegram', 'Fecha de cierre visible', 'Ema + Ops', 'Aplicaciones del día, clicks'],
+  ['Día 10', 'Último llamado real', 'Cierre de registro con CTA directo y checklist de decisión', 'X, IG Stories, LinkedIn, Telegram', 'Confirmar hora exacta de cierre', 'Ema + Mel', 'Aplicaciones, CTR, DMs'],
+  ['Día 11', 'Handoff operativo', 'Bienvenida o kickoff público con FOMO post-cierre', 'Telegram, X, IG, LinkedIn', 'Lista de aceptados y accesos preparados', 'Ops + Mel + Product/K7', 'Activación inicial, dudas operativas'],
+];
+
+const people = [
+  {
+    id: 'ema',
+    name: 'Ema',
+    role: 'Owner de campaña y publicación',
+    focus: 'Calendario, copy, adaptación por canal, publicación y lectura básica de rendimiento.',
+    tasks: ['Cerrar la pieza principal del día', 'Coordinar adaptaciones secundarias', 'Validar CTA claro', 'Actualizar estado en tablero'],
+    fields: ['pieza publicada', 'canales', 'CTR / clicks', 'aprendizaje', 'bloqueo']
+  },
+  {
+    id: 'mel',
+    name: 'Mel',
+    role: 'Aprobación troncal y criterio final',
+    focus: 'Aprobar mensajes sensibles, ajustar narrativa y destrabar decisiones.',
+    tasks: ['Aprobar piezas de alto impacto', 'Corregir drift de mensaje o mezcla de marcas', 'Destrabar decisiones rápidas', 'Entrar solo en piezas sensibles'],
+    fields: ['pieza aprobada', 'cambio solicitado', 'riesgo detectado', 'decisión tomada']
+  },
+  {
+    id: 'product',
+    name: 'Product / K7',
+    role: 'Proof y demo',
+    focus: 'Demo de Godínez.AI Studio, walkthroughs verificables y ejemplos reales.',
+    tasks: ['Preparar demo mínima usable', 'Asegurar ejemplo verificable', 'Entregar assets a tiempo', 'Marcar límites de lo no listo'],
+    fields: ['asset entregado', 'estado de demo', 'riesgo técnico', 'siguiente asset']
+  },
+  {
+    id: 'ops',
+    name: 'Ops',
+    role: 'Conversión y handoff operativo',
+    focus: 'Links, accesos, FAQs repetidas, aplicaciones y transición a onboarding.',
+    tasks: ['Verificar landing, forms y links', 'Responder o enrutar dudas', 'Consolidar DMs y aplicaciones', 'Preparar acceso y kickoff'],
+    fields: ['links verificados', 'aplicaciones del día', 'preguntas repetidas', 'bloqueo operativo']
+  }
+];
+
+const releaseRules = [
+  {
+    title: 'Sale',
+    className: 'sale',
+    items: ['Alineada al mensaje canónico', 'CTA claro', 'Sin claims no verificados', 'Resuelve una tensión real del público']
+  },
+  {
+    title: 'Se retrasa',
+    className: 'delay',
+    items: ['Depende de demo, asset o aprobación crítica', 'Tiene drift o ambigüedad', 'No está clara la acción que debe generar']
+  },
+  {
+    title: 'Se corta',
+    className: 'cut',
+    items: ['Solo aporta vanity reach', 'Duplica otra pieza sin contraste nuevo', 'Necesita proof que no existe', 'Consume más coordinación de la que convierte']
+  }
+];
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: oklch(0.9895 0.009 78.28);
+        --bg-soft: oklch(0.965 0.008 78.28);
+        --bg-card: #fcf2e9;
+        --fg: oklch(0.0969 0 0);
+        --fg-muted: oklch(0.4 0 0);
+        --fg-subtle: oklch(0.58 0.01 70);
+        --border: oklch(0.86 0.01 80);
+        --border-strong: oklch(0.78 0.02 80);
+        --primary: oklch(0.7652 0.1752 62.57);
+        --success: #177245;
+        --danger: #b42318;
+        --warning: #b54708;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.55; }
+      h1, h2, h3, h4 { font-family: 'Funnel Display', system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      button, input, textarea, select { font: inherit; }
+      .app { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100vh; }
+      .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 96%, white 4%); padding: 1.25rem; }
+      .brand { display: flex; gap: 0.875rem; align-items: center; margin-bottom: 1.2rem; }
+      .brand img { width: 42px; height: 42px; }
+      .brand-copy small { display: block; color: var(--fg-subtle); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; margin-bottom: 0.2rem; }
+      .brand-copy strong { display: block; font-size: 1rem; }
+      .sidebar-block + .sidebar-block { margin-top: 1.25rem; }
+      .sidebar-title { display: block; margin-bottom: 0.65rem; color: var(--fg-subtle); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .sidebar-links { display: grid; gap: 0.65rem; }
+      .sidebar-link, .doc-link { display: block; border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 12px; padding: 0.85rem 0.95rem; text-align: left; }
+      .sidebar-link strong, .doc-link strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+      .sidebar-link span, .doc-link span { display: block; color: var(--fg-muted); font-size: 0.86rem; }
+      .sidebar-note { border: 1px dashed var(--border-strong); border-radius: 12px; padding: 0.95rem; color: var(--fg-muted); font-size: 0.9rem; background: var(--bg-soft); }
+      .hero { padding: 2rem 2rem 1.5rem; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 7%, var(--bg)) 0%, var(--bg) 100%); }
+      .eyebrow { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.4rem 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; color: var(--fg-subtle); margin-bottom: 1rem; }
+      .hero h1 { font-size: clamp(2.2rem, 4vw, 3.8rem); max-width: 840px; margin-bottom: 0.9rem; }
+      .hero p { max-width: 860px; color: var(--fg-muted); font-size: 1.03rem; }
+      .hero-grid, .grid-2, .grid-3, .grid-4, .board-grid, .status-grid { display: grid; gap: 1rem; }
+      .hero-grid, .grid-4, .board-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-grid { margin-top: 1.6rem; }
+      .hero-card, .card, .board-col, .status-card { border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 16px; padding: 1rem; }
+      .hero-card strong { display: block; font-size: 1.35rem; margin-bottom: 0.2rem; }
+      .hero-card span { color: var(--fg-muted); font-size: 0.9rem; display: block; }
+      .pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+      .pill { display: inline-flex; align-items: center; padding: 0.42rem 0.7rem; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border); color: var(--fg-muted); font-size: 0.84rem; }
+      .section { padding: 1.75rem 2rem 2.25rem; border-bottom: 1px solid var(--border); }
+      .section h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); margin-bottom: 0.6rem; }
+      .section-lead { color: var(--fg-muted); max-width: 840px; margin-bottom: 1.25rem; }
+      .mini { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-subtle); font-weight: 700; margin-bottom: 0.45rem; display: block; }
+      .card h3, .board-col h3, .status-card h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+      .card p, .card li, .status-card li, .board-item { color: var(--fg-muted); }
+      .card ul, .status-card ul { margin: 0.8rem 0 0; padding-left: 1rem; }
+      .table-wrap { border: 1px solid var(--border-strong); border-radius: 16px; overflow: auto; background: var(--bg-card); }
+      table { width: 100%; border-collapse: collapse; min-width: 980px; }
+      th, td { padding: 0.85rem 0.9rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; font-size: 0.92rem; }
+      th { background: color-mix(in srgb, var(--primary) 8%, var(--bg-card)); font-weight: 700; }
+      tr:last-child td { border-bottom: none; }
+      .person-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); gap: 1rem; border: 1px solid var(--border-strong); background: var(--bg-card); border-radius: 20px; padding: 1rem; }
+      .person-copy h3 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+      .person-copy p { color: var(--fg-muted); }
+      .task-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
+      .task-item, .board-item { border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem; background: color-mix(in srgb, white 55%, var(--bg-card)); }
+      .report-box { border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, white 45%, var(--bg-card)); padding: 1rem; }
+      .field { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; }
+      .field label { font-size: 0.85rem; font-weight: 700; color: var(--fg-muted); }
+      .field input, .field textarea, .field select { width: 100%; border: 1px solid var(--border-strong); background: white; border-radius: 12px; padding: 0.8rem 0.9rem; color: var(--fg); }
+      .field textarea { min-height: 110px; resize: vertical; }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .btn { appearance: none; border: none; border-radius: 999px; padding: 0.8rem 1rem; background: var(--fg); color: white; cursor: pointer; font-weight: 700; }
+      .btn.secondary { background: var(--bg-soft); color: var(--fg); border: 1px solid var(--border-strong); }
+      .status-card.sale { border-color: color-mix(in srgb, var(--success) 45%, var(--border-strong)); }
+      .status-card.delay { border-color: color-mix(in srgb, var(--warning) 55%, var(--border-strong)); }
+      .status-card.cut { border-color: color-mix(in srgb, var(--danger) 45%, var(--border-strong)); }
+      .report-output { margin-top: 0.75rem; font-size: 0.85rem; color: var(--fg-muted); }
+      @media (max-width: 1200px) { .hero-grid, .grid-4, .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 980px) {
+        .app { grid-template-columns: 1fr; }
+        .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+        .person-card, .grid-2, .grid-3, .status-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) { .hero, .section { padding-left: 1rem; padding-right: 1rem; } .hero-grid, .grid-4, .board-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="/images/logos/frutero-logo.svg" alt="Frutero" />
+          <div class="brand-copy">
+            <small>AgentCamp 2.0</small>
+            <strong>Campaign Dashboard</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <span class="sidebar-title">Navegación</span>
+          <div class="sidebar-links">
+            <a class="sidebar-link" href="#overview"><strong>Overview</strong><span>Snapshot del sprint y placeholders de KPIs.</span></a>
+            <a class="sidebar-link" href="#documents"><strong>Documentos</strong><span>Fuentes canónicas y material operativo.</span></a>
+            <a class="sidebar-link" href="#daily-plan"><strong>Plan diario</strong><span>11 días, owners, dependencias y KPI mínimo.</span></a>
+            <a class="sidebar-link" href="#people"><strong>Owners</strong><span>Sección por persona con tarea diaria y reporte.</span></a>
+            <a class="sidebar-link" href="#board"><strong>Seguimiento</strong><span>Board mínimo y reglas de release.</span></a>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <span class="sidebar-title">Documentos fuente</span>
+          <div class="sidebar-links">
+            {documents.map((doc) => (
+              <button class="doc-link copy-doc" type="button" data-path={doc.path}>
+                <strong>{doc.title}</strong>
+                <span>{doc.path}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <span class="sidebar-title">Siguiente fase</span>
+          <div class="sidebar-note">
+            Este shell es estático. La siguiente fase conectará Convex para tasks, reportes, KPIs, OKRs y estados por owner.
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero" id="overview">
+          <span class="eyebrow">Standalone · Astro · Cloudflare Pages</span>
+          <h1>Dashboard operativo para dar seguimiento diario a la campaña de AgentCamp 2.0.</h1>
+          <p>Diseñado para operar el sprint orgánico de 11 días con una sola pieza principal por día, owners claros, seguimiento ligero y un puente limpio hacia Convex cuando agreguemos datos dinámicos.</p>
+          <div class="hero-grid">
+            {kpiCards.map((card) => (
+              <div class="hero-card">
+                <strong>{card.value}</strong>
+                <span>{card.label}</span>
+                <span style="margin-top:0.3rem;color:var(--fg-subtle);">{card.detail}</span>
+              </div>
+            ))}
+          </div>
+          <div class="pill-row">
+            <span class="pill">Promesa: construye y opera tu primer agente útil en producción en 5 semanas</span>
+            <span class="pill">Cierre canónico: 2026-05-10 23:59 CDMX</span>
+            <span class="pill">Demo Day: 2026-06-10</span>
+          </div>
+        </section>
+
+        <section class="section" id="documents">
+          <h2>Documentos relevantes para seguimiento</h2>
+          <p class="section-lead">El sidebar concentra el acceso rápido a las fuentes clave para que el equipo valide facts y evite drift antes de mover una pieza.</p>
+          <div class="grid-2">
+            {documents.map((doc) => (
+              <div class="card">
+                <span class="mini">Fuente</span>
+                <h3>{doc.title}</h3>
+                <p>{doc.note}</p>
+                <div class="pill-row"><span class="pill">{doc.path}</span></div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="section" id="daily-plan">
+          <h2>Plan diario de ejecución</h2>
+          <p class="section-lead">Cada fila ya está lista para luego volverse un registro vivo con estado, timestamps, comentarios y métricas reales desde Convex.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Día</th><th>Objetivo</th><th>Pieza principal</th><th>Canales</th><th>Dependencia</th><th>Owner</th><th>KPI mínimo</th></tr>
+              </thead>
+              <tbody>
+                {dailyPlan.map((row) => (
+                  <tr>
+                    {row.map((cell, index) => (
+                      <td>{index === 0 ? <strong>{cell}</strong> : cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="people">
+          <h2>Secciones por owner con tarea diaria y reporte</h2>
+          <p class="section-lead">Cada persona tiene una vista operativa con foco diario y un generador estático de reporte. Hoy copia o descarga el resumen. Luego lo conectamos a Convex.</p>
+          <div style="display:grid; gap:1rem;">
+            {people.map((person) => (
+              <article class="person-card" id={person.id}>
+                <div class="person-copy">
+                  <span class="mini">{person.role}</span>
+                  <h3>{person.name}</h3>
+                  <p>{person.focus}</p>
+                  <div class="task-list">
+                    {person.tasks.map((task) => <div class="task-item">{task}</div>)}
+                  </div>
+                </div>
+                <div class="report-box">
+                  <span class="mini">Reporte rápido</span>
+                  <form class="report-form" data-person={person.name}>
+                    <div class="field">
+                      <label for={`day-${person.id}`}>Día</label>
+                      <select id={`day-${person.id}`} name="day">
+                        {dailyPlan.map((row) => <option value={row[0]}>{row[0]}</option>)}
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for={`status-${person.id}`}>Estado</label>
+                      <select id={`status-${person.id}`} name="status">
+                        <option value="done">Hecho</option>
+                        <option value="blocked">Bloqueado</option>
+                        <option value="partial">Parcial</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for={`summary-${person.id}`}>Resumen</label>
+                      <textarea id={`summary-${person.id}`} name="summary" placeholder={`Incluye: ${person.fields.join(', ')}`}></textarea>
+                    </div>
+                    <div class="actions">
+                      <button class="btn generate-report" type="button">Copiar reporte</button>
+                      <button class="btn secondary download-report" type="button">Descargar .md</button>
+                    </div>
+                    <div class="report-output" aria-live="polite"></div>
+                  </form>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="section" id="board">
+          <h2>Sistema ligero de seguimiento</h2>
+          <p class="section-lead">El tablero y las reglas de release están pensados para bajar coordinación y cortar piezas que no convierten.</p>
+          <div class="board-grid" style="margin-bottom:1rem;">
+            <div class="board-col"><h3>Backlog</h3><div class="board-item">Próxima pieza principal</div><div class="board-item">Asset de soporte pendiente</div></div>
+            <div class="board-col"><h3>En producción</h3><div class="board-item">Copy en edición</div><div class="board-item">Demo en grabación</div></div>
+            <div class="board-col"><h3>Listo para revisión</h3><div class="board-item">Pieza esperando aprobación</div></div>
+            <div class="board-col"><h3>Publicado</h3><div class="board-item">Pieza del día y adaptación secundaria</div></div>
+            <div class="board-col"><h3>Reaprovechar / cortar</h3><div class="board-item">Piezas que no justifican más coordinación</div></div>
+          </div>
+          <div class="status-grid">
+            {releaseRules.map((rule) => (
+              <div class={`status-card ${rule.className}`}>
+                <h3>{rule.title}</h3>
+                <ul>{rule.items.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <div class="grid-3" style="margin-top:1rem;">
+            <div class="card"><span class="mini">Daily check-in</span><h3>15 minutos, mismo horario</h3><ul><li>Qué salió ayer</li><li>Qué rendimiento mínimo tuvo</li><li>Qué sale hoy</li><li>Qué está bloqueado</li><li>Qué se corta si no da tiempo</li></ul></div>
+            <div class="card"><span class="mini">Riesgos</span><h3>Lo que más puede romper ejecución</h3><ul><li>Drift a curso genérico de AI</li><li>Depender demasiado de una demo no lista</li><li>Demasiadas piezas para la capacidad real del equipo</li><li>Decidir por vanity metrics</li></ul></div>
+            <div class="card"><span class="mini">Siguiente fase</span><h3>Convex integration</h3><ul><li>Task assignments persistentes</li><li>Reportes diarios por owner</li><li>KPIs y OKRs dinámicos</li><li>Historial de bloqueos y comentarios</li></ul></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll('.copy-doc').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const path = button.getAttribute('data-path') || '';
+          try {
+            await navigator.clipboard.writeText(path);
+            const strong = button.querySelector('strong');
+            const original = strong?.textContent;
+            if (strong) strong.textContent = 'Ruta copiada';
+            setTimeout(() => { if (strong && original) strong.textContent = original; }, 1200);
+          } catch {}
+        });
+      });
+
+      function buildReport(form) {
+        const person = form.getAttribute('data-person') || 'Owner';
+        const day = form.querySelector('[name="day"]')?.value || '';
+        const status = form.querySelector('[name="status"]')?.value || '';
+        const summary = form.querySelector('[name="summary"]')?.value || '';
+        return [
+          `# Reporte diario · ${person}`,
+          '',
+          `- Día: ${day}`,
+          `- Estado: ${status}`,
+          '',
+          '## Resumen',
+          summary || 'Pendiente de completar.',
+          '',
+          '## Siguiente acción',
+          '- ',
+          '',
+          '## Bloqueos',
+          '- '
+        ].join('\n');
+      }
+
+      document.querySelectorAll('.report-form').forEach((form) => {
+        const output = form.querySelector('.report-output');
+        form.querySelector('.generate-report')?.addEventListener('click', async () => {
+          const report = buildReport(form);
+          try {
+            await navigator.clipboard.writeText(report);
+            if (output) output.textContent = 'Reporte copiado al portapapeles.';
+          } catch {
+            if (output) output.textContent = 'No se pudo copiar. Usa descargar .md.';
+          }
+        });
+        form.querySelector('.download-report')?.addEventListener('click', () => {
+          const report = buildReport(form);
+          const person = (form.getAttribute('data-person') || 'owner').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
+          const day = (form.querySelector('[name="day"]')?.value || 'dia').toLowerCase().replace(/\s+/g, '-');
+          const blob = new Blob([report], { type: 'text/markdown;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${person}-${day}-reporte.md`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          if (output) output.textContent = 'Reporte .md descargado.';
+        });
+      });
+    </script>
+  </body>
+</html>
